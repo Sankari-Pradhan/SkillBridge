@@ -108,7 +108,10 @@ document.addEventListener("DOMContentLoaded", () => {
             reader.readAsDataURL(file);
         });
     }
-    checkLoginSession();
+
+    showAppContent();
+    showSection("home");
+    loadResumeData();
 });
 
 
@@ -1325,33 +1328,8 @@ function showAppContent() {
 function logoutUser() {
     sessionStorage.removeItem(TOKEN_KEY);
 
-    const appContent = document.getElementById("appContent");
-    const authSection = document.getElementById("authSection");
-    const message = document.getElementById("authMessage");
-
-    if (appContent) {
-        appContent.style.display = "none";
-    }
-
-    if (authSection) {
-        authSection.style.display = "block";
-    }
-
-    if (message) {
-        message.textContent = "You have logged out.";
-        message.className = "success";
-    }
-
-    const passwordInput = document.getElementById("loginPassword");
-
-    if (passwordInput) {
-        passwordInput.value = "";
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    showAppContent();
+    showSection("home");
 }
 
 /* =========================================
@@ -1446,28 +1424,8 @@ function togglePassword(inputId, button) {
 
 
 function logout() {
-    // Remove the login token
     sessionStorage.removeItem(TOKEN_KEY);
 
-    // Hide all app content and navigation inside appContent
-    const appContent = document.getElementById("appContent");
-    if (appContent) {
-        appContent.style.display = "none";
-    }
-
-    // Show the login section
-    const authSection = document.getElementById("authSection");
-    if (authSection) {
-        authSection.style.display = "block";
-    }
-
-    // Display logout message
-    const message = document.getElementById("authMessage");
-    if (message) {
-        message.textContent = "You have logged out.";
-        message.className = "";
-    }
-
-    window.scrollTo(0, 0);
+    showAppContent();
+    showSection("home");
 }
-
