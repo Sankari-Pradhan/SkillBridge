@@ -1,0 +1,27 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The frontend is plain HTML/CSS/JS in Fr/, so there is nothing to compile and
+# no build command. The FastAPI backend in Ba/ stays hosted on Render.
+[build]
+  publish = "Fr"
+
+# The pages were written to be served by FastAPI. These rules reproduce the
+# routes from Ba/main.py that the static files depend on.
+
+# forgot-password.js and admin.html call the API with relative /api/ URLs.
+[[redirects]]
+  from = "/api/*"
+  to = "https://skillbridge-dka3.onrender.com/api/:splat"
+  status = 200
+
+# FastAPI mounts the Fr/ folder at /assets.
+[[redirects]]
+  from = "/assets/*"
+  to = "/:splat"
+  status = 200
+
+# register.html links to pages with an /Fr/ prefix.
+[[redirects]]
+  from = "/Fr/*"
+  to = "/:splat"
+  status = 200
