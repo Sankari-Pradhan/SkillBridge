@@ -1,0 +1,25 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The website lives in Fr/, so publish that folder instead of the repository root.
+[build]
+  publish = "Fr"
+
+# The rules below mirror routes that the FastAPI app (Ba/main.py) provides.
+
+# The password reset and admin pages call /api/... on their own domain.
+[[redirects]]
+  from = "/api/*"
+  to = "https://skillbridge-dka3.onrender.com/api/:splat"
+  status = 200
+
+# Pages load files as /assets/<file>, which FastAPI maps to the Fr/ folder.
+[[redirects]]
+  from = "/assets/*"
+  to = "/:splat"
+  status = 200
+
+# The register page links to /Fr/<page>.
+[[redirects]]
+  from = "/Fr/*"
+  to = "/:splat"
+  status = 302
